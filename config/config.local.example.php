@@ -10,4 +10,5 @@ return [
     'db_pass'  => '',
     'base_url' => '/SIFARTI',
     'debug'    => true,
+    'demo_hints' => true,   // set false to hide demo credentials on the login page
 ];

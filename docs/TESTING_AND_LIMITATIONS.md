@@ -6,8 +6,10 @@ The build environment had **no PHP and no MySQL/MariaDB** and no network. **The 
 ## Checks actually performed
 1. **Static bracket/alt-syntax scan** of all 39 PHP files with a custom script: parentheses, brackets and braces balanced; four template-syntax warnings were inspected and are false positives of the script's regex.
 2. **Include-path check:** every `ROOT_PATH . '/...'` include target exists; no undefined helper functions found by name.
-3. **Schema + seed sanity check in SQLite** (schema converted by script, foreign keys and CHECK constraints on): all seed rows loaded; `PRAGMA foreign_key_check` returned no violations. Row counts: 3 employees, 18 visitors, 6 hotels, 24 room types, 4 vehicle types, 4 campaigns, 30 bookings, 23 room allocations, 8 transport assignments, 8 complaints; vehicle `available_count` consistent with assignments.
-4. **Manual code review** of validation, CSRF use, ownership checks and role guards while writing.
+3. **Schema + seed sanity check in SQLite** (schema converted by script, foreign keys and CHECK constraints on): all seed rows loaded; `PRAGMA foreign_key_check` returned no violations. Row counts: 3 employees, 18 visitors, 6 hotels, 24 room types, 4 vehicle types, 4 campaigns, 30 bookings, 24 room allocations, 9 transport assignments, 8 complaints; vehicle `available_count` consistent with assignments.
+4. **Final-review scans (static, scripted):** every page under `admin/` and `visitor/` calls a role guard; every POST form contains `csrf_field()` and every POST-handling page calls `csrf_verify()`; no SQL is built by concatenating user input (all queries are prepared statements with `?` placeholders); no raw `$_GET/$_POST` is echoed; no secrets other than the documented demo password hashes are present.
+5. **Seed cross-checks (SQLite):** peak room allocation never exceeds `total_rooms`; no allocations or vehicle assignments on cancelled/completed bookings; complaint owner = booking owner; booking phone = visitor phone; campaign type = booking type; `transport.total_count - available_count` equals assigned vehicles.
+6. **Manual code review** of validation, CSRF use, ownership checks and role guards while writing.
 
 SQLite is not MySQL: this proves data consistency of the seed, not MySQL syntax compatibility.
 
@@ -35,6 +37,6 @@ PHP syntax lint (`php -l`); MySQL/MariaDB import of `database.sql` and `seed.sql
 - Lists capped at 500 rows, no pagination.
 - Room availability uses a conservative overlap sum and has no row locking (two staff allocating simultaneously could over-allocate); vehicle assignment uses a locked transaction.
 - No password reset, email, payments, audit log, file uploads or multi-language support.
-- Seed room allocations are random, so "occupied today" may exceed total rooms for some types (UI clamps available to 0).
+- Login throttling is stored in the PHP session, so it slows a casual guesser but a script that discards cookies bypasses it. A production system would throttle per IP/account in the database.
 - Some column names in the source ERD figure were hard to read; see `ERD.md`.
 - Demo credentials are public in the repo; do not use them in any real setting.

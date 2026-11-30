@@ -40,7 +40,7 @@ $pageTitle = 'تسجيل زائر جديد';
 $area = 'auth';
 require ROOT_PATH . '/includes/header.php';
 ?>
-<div class="auth-brand"><i class="bi bi-airplane-engines"></i><h1>سفارتي</h1><p>إنشاء حساب زائر</p></div>
+<div class="auth-brand"><i class="bi bi-airplane-engines"></i><h1>سفرتي</h1><p>إنشاء حساب زائر</p></div>
 <div class="card auth-card">
   <form method="post" class="needs-validation" novalidate>
     <?= csrf_field() ?>

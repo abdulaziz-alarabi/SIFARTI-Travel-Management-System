@@ -13,10 +13,10 @@ header('Content-Type: text/csv; charset=UTF-8');
 header('Content-Disposition: attachment; filename="sifarti_bookings_' . $from . '_' . $to . '.csv"');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF");                                   // BOM so Excel reads Arabic correctly
-fputcsv($out, ['رقم الحجز', 'الزائر', 'الجنسية', 'الجوال', 'النوع', 'الرحلة', 'الأشخاص', 'من', 'إلى', 'الحالة', 'الغرفة', 'النقل', 'الحملة']);
+fputcsv($out, ['رقم الحجز', 'الزائر', 'الجنسية', 'الجوال', 'النوع', 'الرحلة', 'الأشخاص', 'من', 'إلى', 'الحالة', 'الغرفة', 'النقل', 'الحملة'], ',', '"', '\\');
 $safe = static fn($v) => is_string($v) && preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v;   // CSV formula-injection guard
 foreach ($st as $r) {
     fputcsv($out, [$r['booking_id'], $safe($r['name']), $safe($r['nationality']), "\t" . $r['phone'], lbl('booking_type', $r['booking_type']), lbl('trip_type', $r['trip_type']),
-        $r['num_people'], $r['start_date'], $r['end_date'], lbl('booking_status', $r['status']), lbl('room_type', $r['room_type']), lbl('transport_type', $r['transport_type']), $r['campaign_code']]);
+        $r['num_people'], $r['start_date'], $r['end_date'], lbl('booking_status', $r['status']), lbl('room_type', $r['room_type']), lbl('transport_type', $r['transport_type']), $r['campaign_code']], ',', '"', '\\');
 }
 fclose($out);

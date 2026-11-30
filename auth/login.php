@@ -43,7 +43,7 @@ $pageTitle = 'تسجيل الدخول';
 $area = 'auth';
 require ROOT_PATH . '/includes/header.php';
 ?>
-<div class="auth-brand"><i class="bi bi-airplane-engines"></i><h1>سفارتي</h1><p>نظام إدارة خدمات الحج والعمرة والزوار — المدينة المنورة</p></div>
+<div class="auth-brand"><i class="bi bi-airplane-engines"></i><h1>سفرتي</h1><p>نظام إدارة خدمات الحج والعمرة والزوار — المدينة المنورة</p></div>
 <div class="card auth-card">
   <h2 class="h5 mb-3">تسجيل الدخول</h2>
   <?php if ($error): ?><div class="alert alert-danger py-2"><?= e($error) ?></div><?php endif; ?>
@@ -62,7 +62,9 @@ require ROOT_PATH . '/includes/header.php';
     <button class="btn btn-primary w-100">دخول</button>
   </form>
   <div class="text-center mt-3 small">ليس لديك حساب؟ <a href="<?= e(url('auth/register.php')) ?>">سجّل كزائر</a></div>
+  <?php if (cfg('demo_hints')): ?>
   <div class="demo-box mt-3" dir="rtl"><strong>حسابات تجريبية</strong> (كلمة المرور: <code>Demo@1234</code>)<br>
     مدير: 0500000001 · موظف: 0500000002 · زائر: 0555000001</div>
+  <?php endif; ?>
 </div>
 <?php require ROOT_PATH . '/includes/footer.php'; ?>

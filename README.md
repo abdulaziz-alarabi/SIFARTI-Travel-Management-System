@@ -1,6 +1,6 @@
 # SIFARTI — Travel & Visitor Services Management System
 
-**سفارتي** — a PHP/MySQL web application for a travel and tourism office serving Hajj, Umrah and visitors in
+**سفرتي** — a PHP/MySQL web application for a travel and tourism office serving Hajj, Umrah and visitors in
 Madinah, Saudi Arabia. It centralises visitor records, bookings, hotels and rooms, transportation, complaints,
 campaigns and operational reporting, with an Arabic RTL interface.
 
@@ -50,7 +50,9 @@ Password for **all** demo accounts: `Demo@1234`
 | Employee | موظف / مدير | `0500000002` |
 | Visitor | زائر / مستفيد | `0555000001` (also `0555000002` … `0555000018`) |
 
-Change or remove these accounts before any real use.
+The login page shows this hint only while `'demo_hints' => true` (the default). For any real use, set it to `false` in `config/config.local.php`, delete the demo accounts, and never reuse the demo password. The password is stored only as a bcrypt hash in `database/seed.sql`; no plain-text password exists in the PHP code other than the hint text above.
+
+**Naming:** the product name is written **SIFARTI** in Latin text and **سفرتي** in Arabic throughout the interface and documentation.
 
 ## Project structure
 ```
@@ -75,6 +77,7 @@ SIFARTI/
 - [`docs/SYSTEM_OVERVIEW.md`](docs/SYSTEM_OVERVIEW.md) — modules, roles, workflows
 - [`docs/ERD.md`](docs/ERD.md) — Mermaid ERD, comparison with the source figure, assumptions
 - [`docs/ORIGINAL_SCOPE_VS_ADDITIONS.md`](docs/ORIGINAL_SCOPE_VS_ADDITIONS.md) — what the report documents vs. what was added
+- [`docs/FINAL_REVIEW.md`](docs/FINAL_REVIEW.md) — changes made in the pre-publication review
 - [`docs/TESTING_AND_LIMITATIONS.md`](docs/TESTING_AND_LIMITATIONS.md) — checks done, tests not done, manual test checklist
 
 ## Scope and limitations

@@ -1,6 +1,6 @@
 <?php
 /** Expects: $pageTitle (string), $area ('admin'|'visitor'|'auth'), optional $navActive. */
-$pageTitle = $pageTitle ?? 'سفارتي';
+$pageTitle = $pageTitle ?? 'سفرتي';
 $area      = $area ?? 'visitor';
 $navActive = $navActive ?? '';
 $authUser  = current_user();
@@ -9,7 +9,7 @@ $authUser  = current_user();
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($pageTitle) ?> | سفارتي</title>
+  <title><?= e($pageTitle) ?> | سفرتي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -32,7 +32,7 @@ $authUser  = current_user();
 <?php elseif ($area === 'visitor'): ?>
   <nav class="navbar navbar-expand-md visitor-nav">
     <div class="container">
-      <a class="navbar-brand brand" href="<?= e(url('visitor/dashboard.php')) ?>"><i class="bi bi-airplane-engines"></i> سفارتي</a>
+      <a class="navbar-brand brand" href="<?= e(url('visitor/dashboard.php')) ?>"><i class="bi bi-airplane-engines"></i> سفرتي</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vnav" aria-label="القائمة"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="vnav">
         <ul class="navbar-nav me-3 gap-md-1">

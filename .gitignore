@@ -1,0 +1,12 @@
+# Local configuration (credentials) - never commit
+config/config.local.php
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temp
+*.log
+*.tmp

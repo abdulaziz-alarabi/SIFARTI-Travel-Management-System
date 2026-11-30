@@ -15,7 +15,7 @@ $items = [
 <aside class="sidebar offcanvas-lg offcanvas-end" tabindex="-1" id="sidebar">
   <div class="sidebar-brand">
     <i class="bi bi-airplane-engines"></i>
-    <div><strong>سفارتي</strong><small>نظام إدارة خدمات الحج والعمرة</small></div>
+    <div><strong>سفرتي</strong><small>نظام إدارة خدمات الحج والعمرة</small></div>
   </div>
   <nav class="nav flex-column sidebar-nav">
     <?php foreach ($items as [$key, $href, $icon, $text, $roles]): if (!in_array($u['role'] ?? '', $roles, true)) continue; ?>

@@ -12,6 +12,7 @@ $config = [
     'db_pass'  => '',       // XAMPP default (empty)
     'base_url' => '/SIFARTI', // URL path of the project under htdocs
     'debug'    => false,    // true = show PHP errors (development only)
+    'demo_hints' => true,   // show demo-login hint on the login page. Set to false for any real use.
 ];
 
 $local = __DIR__ . '/config.local.php';
